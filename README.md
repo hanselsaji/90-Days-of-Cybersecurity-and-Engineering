@@ -1,6 +1,6 @@
 # 90 Days of Cybersecurity & Engineering
 
-A public log of my 90-day path into cybersecurity: networking → Wireshark → Linux → Python → security fundamentals → SIEM → vulnerability assessment → threat intelligence → an AI SOC assistant. Professor Messer's CompTIA Security+ (SY0-701) course runs alongside the whole way.
+A public log of my 90-day path into cybersecurity: networking → Wireshark → Linux → Python → security fundamentals → SIEM → vulnerability assessment and incident response → Windows, Active Directory and email security → threat intelligence → an AI SOC assistant → SOC practice. Professor Messer's CompTIA Security+ (SY0-701) course runs alongside the whole way.
 
 **Start:** 4 December 2026 · **Target finish and Security+ exam:** early March 2027
 
@@ -22,13 +22,14 @@ A public log of my 90-day path into cybersecurity: networking → Wireshark → 
 | Network Investigation 01 | 14 | ⬜ |
 | Linux Log Investigation | 21 | ⬜ |
 | Python Security Log Analyser v0.1 | 28 | ⬜ |
-| Detection Engineering Write-up | 37 | ⬜ |
-| SOC Home Lab v1 | 44 | ⬜ |
-| Vulnerability Assessment | 51 | ⬜ |
-| Python Security Log Analyser v1.0 | 58 | ⬜ |
-| Threat Intelligence Dashboard | 74 | ⬜ |
-| AI SOC Assistant v0.1 | 81 | ⬜ |
-| Personal Portfolio Website | 88 | ⬜ |
+| Detection Engineering Write-up | 35 | ⬜ |
+| SOC Home Lab v1 | 42 | ⬜ |
+| Vulnerability Assessment + IR Report | 49 | ⬜ |
+| Python Security Log Analyser v1.0 | 56 | ⬜ |
+| Phishing Analysis Report | 63 | ⬜ |
+| Threat Intelligence Dashboard | 70 | ⬜ |
+| AI SOC Assistant v0.1 | 77 | ⬜ |
+| Portfolio case studies + final release | 90 | ⬜ |
 
 ## Ethics
 All scanning and testing is done only on systems I own or have written permission to test. Captures and logs are sanitised before publishing.
