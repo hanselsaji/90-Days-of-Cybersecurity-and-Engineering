@@ -26,6 +26,12 @@ if ($started) {
     $file = $started.FullName
     $dayNum = [int]($started.BaseName -replace 'day-','')
     Write-Host "Reopening Day $dayNum (you already started it today)." -ForegroundColor Yellow
+} elseif ($notes -and -not $NoOpen -and (Select-String -Path $notes[-1].FullName -SimpleMatch '- [ ] Mark the day **Done**' -Quiet) -and
+          ((Read-Host "Day $([int]($notes[-1].BaseName -replace 'day-','')) isn't ticked as finished. Press Enter to CONTINUE it, or type N to start the next day") -notmatch '^[nN]')) {
+    # Last day not finished: carry on with it
+    $file = $notes[-1].FullName
+    $dayNum = [int]($notes[-1].BaseName -replace 'day-','')
+    Write-Host "Continuing Day $dayNum." -ForegroundColor Yellow
 } else {
     $dayNum = if ($notes) { [int]($notes[-1].BaseName -replace 'day-','') + 1 } else { 1 }
     if ($dayNum -gt 90) { Write-Host "All 90 days are done. Congratulations!" -ForegroundColor Green; Read-Host 'Press Enter'; exit }
