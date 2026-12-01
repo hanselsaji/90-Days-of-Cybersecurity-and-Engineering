@@ -4,14 +4,19 @@
 > **Security+ (Messer):** {{SECPLUS}}
 
 ## Today's checklist
-- [ ] Security+ video(s), about 45 min: {{SECPLUS}}
+- [ ] Security+ videos + notes (about 45 min): {{SECPLUS}}
 - [ ] Main lesson: {{MATERIALS}}
 - [ ] Practical: {{PRACTICAL}}
 - [ ] Write this note in my own words
 - [ ] Run **Save My Work** (commits to GitHub)
 - [ ] Mark the day **Done** in the Excel tracker (Status, Hours, Understanding)
 
-Resources: {{RESOURCES}}
+## Today's videos and links
+**Security+ (Professor Messer SY0-701):**
+{{SECPLUS_LIST}}
+
+**Main lesson:**
+{{LINK_LIST}}
 
 ## 1. Learning objectives
 What am I supposed to understand today?

@@ -10,10 +10,19 @@ $tracker = Join-Path $env:OneDrive '90-Day Tracker.xlsx'
 $daily   = Join-Path $repo 'DAILY-LEARNING'
 $today   = Get-Date
 
+function Get-Links([string]$packed) {
+    if (-not $packed) { return @() }
+    foreach ($item in ($packed -split '\|\|')) { $p = $item -split '\|', 2; [pscustomobject]@{ Title = $p[0]; Url = $p[1] } }
+}
 function Fill($template, $row) {
     $t = Get-Content (Join-Path $repo "TEMPLATES\$template") -Raw -Encoding UTF8
+    $sp = @(Get-Links $row.SecPlusVideos) | ForEach-Object { "- [ ] [$($_.Title)]($($_.Url))" }
+    if (-not $sp) { $sp = @("- $($row.SecPlus)") }
+    $ln = @(Get-Links $row.Links) | ForEach-Object { "- [$($_.Title)]($($_.Url))" }
+    if (-not $ln) { $ln = @('- (use your notes and the official docs)') }
     $map = @{ DAY=$row.Day; TOPIC=$row.Topic; DATE=$today.ToString('dddd, d MMMM yyyy'); WEEK=$row.Week;
-              TRACK=$row.Track; SECPLUS=$row.SecPlus; MATERIALS=$row.Materials; PRACTICAL=$row.Practical; RESOURCES=$row.Resources }
+              TRACK=$row.Track; SECPLUS=$row.SecPlus; MATERIALS=$row.Materials; PRACTICAL=$row.Practical;
+              SECPLUS_LIST=($sp -join "`n"); LINK_LIST=($ln -join "`n") }
     foreach ($k in $map.Keys) { $t = $t.Replace("{{$k}}", [string]$map[$k]) }
     return $t
 }
@@ -63,6 +72,7 @@ Enter-StudyMode
 & code -n $repo $file
 if (Test-Path $tracker) { Start-Process $tracker }
 $chrome = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-$links = @($row.SecPlusLink, 'https://www.youtube.com/results?search_query=' + [uri]::EscapeDataString("$($row.Topic) $($row.Track)")) | Where-Object { $_ }
+$links = @(@(Get-Links $row.SecPlusVideos) + @(Get-Links $row.Links) | ForEach-Object { $_.Url } | Where-Object { $_ } | Select-Object -First 8)
+if (-not $links) { $links = @('https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/') }
 if ($chrome) { Start-Process $chrome -ArgumentList (@('--new-window') + $links) } else { $links | ForEach-Object { Start-Process $_ } }
 Start-Sleep -Seconds 2
