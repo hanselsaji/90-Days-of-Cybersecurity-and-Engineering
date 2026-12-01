@@ -47,7 +47,16 @@ Write-Host "  Practical  : $($row.Practical)"
 Write-Host ""
 
 if ($NoOpen) { return }
-& code $repo $file
+
+# Study mode: switch to (or create) the "Study" desktop and silence notifications
+. (Join-Path $PSScriptRoot 'StudyMode.ps1')
+Write-Host "  Switching to your Study desktop..." -ForegroundColor DarkGray
+Enter-StudyMode
+
+# Open everything as new windows so they land on the Study desktop
+& code -n $repo $file
 if (Test-Path $tracker) { Start-Process $tracker }
-if ($row.SecPlusLink) { Start-Process $row.SecPlusLink }
+$chrome = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+$links = @($row.SecPlusLink, 'https://www.youtube.com/results?search_query=' + [uri]::EscapeDataString("$($row.Topic) $($row.Track)")) | Where-Object { $_ }
+if ($chrome) { Start-Process $chrome -ArgumentList (@('--new-window') + $links) } else { $links | ForEach-Object { Start-Process $_ } }
 Start-Sleep -Seconds 2

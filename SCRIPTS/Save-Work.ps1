@@ -26,5 +26,12 @@ if (-not (git status --porcelain)) {
     }
 }
 Write-Host ""
-Write-Host "Now mark today Done in the Excel tracker: Status, Hours, Understanding." -ForegroundColor Cyan
-Read-Host "Press Enter to close"
+Write-Host "Now mark today Done in the Excel tracker: Status, Completed on (Ctrl+;), Hours, Understanding." -ForegroundColor Cyan
+Write-Host ""
+$done = Read-Host "Finished studying for today? Type Y to turn notifications back on and go to your main desktop (Enter = keep studying)"
+if ($done -match '^[yY]') {
+    . (Join-Path $PSScriptRoot 'StudyMode.ps1')
+    Exit-StudyMode
+    Write-Host "Study mode off. Great work today." -ForegroundColor Green
+    Start-Sleep -Seconds 2
+}

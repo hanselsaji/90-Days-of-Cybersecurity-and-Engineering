@@ -2,7 +2,7 @@
 
 A public log of my 90-day path into cybersecurity: networking → Wireshark → Linux → Python → security fundamentals → SIEM → vulnerability assessment → threat intelligence → an AI SOC assistant. Professor Messer's CompTIA Security+ (SY0-701) course runs alongside the whole way.
 
-**Start:** 2 December 2026 · **Target finish and Security+ exam:** early March 2027
+**Start:** 4 December 2026 · **Target finish and Security+ exam:** early March 2027
 
 ## Structure
 | Folder | What's inside |
