@@ -1,0 +1,16 @@
+# Packet captures and raw evidence can contain private data (IPs, cookies, passwords).
+# Keep them local; commit sanitised screenshots and write-ups instead.
+*.pcap
+*.pcapng
+*.cap
+*.evtx
+*.log
+*.vmdk
+*.iso
+*.7z
+*.zip
+.env
+secrets*
+~$*
+.vscode/
+__pycache__/

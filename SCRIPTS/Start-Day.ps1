@@ -1,0 +1,53 @@
+# START STUDY DAY
+# Creates today's note from the plan (or reopens it), then opens VS Code, the Excel tracker
+# and today's Security+ videos. If you miss a day, it simply continues from the next unfinished day.
+
+param([switch]$NoOpen)
+$ErrorActionPreference = 'Stop'
+$repo    = Split-Path $PSScriptRoot -Parent
+$plan    = Import-Csv (Join-Path $PSScriptRoot 'plan.csv')
+$tracker = Join-Path $env:OneDrive '90-Day Tracker.xlsx'
+$daily   = Join-Path $repo 'DAILY-LEARNING'
+$today   = Get-Date
+
+function Fill($template, $row) {
+    $t = Get-Content (Join-Path $repo "TEMPLATES\$template") -Raw -Encoding UTF8
+    $map = @{ DAY=$row.Day; TOPIC=$row.Topic; DATE=$today.ToString('dddd, d MMMM yyyy'); WEEK=$row.Week;
+              TRACK=$row.Track; SECPLUS=$row.SecPlus; MATERIALS=$row.Materials; PRACTICAL=$row.Practical; RESOURCES=$row.Resources }
+    foreach ($k in $map.Keys) { $t = $t.Replace("{{$k}}", [string]$map[$k]) }
+    return $t
+}
+function Save($path, $text) { [IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding $false)) }
+
+# Which day? Reopen a note started today, otherwise move to the next day number.
+$notes = Get-ChildItem $daily -Filter 'day-*.md' -ErrorAction SilentlyContinue | Sort-Object Name
+$started = $notes | Where-Object { $_.CreationTime.Date -eq $today.Date } | Select-Object -Last 1
+if ($started) {
+    $file = $started.FullName
+    $dayNum = [int]($started.BaseName -replace 'day-','')
+    Write-Host "Reopening Day $dayNum (you already started it today)." -ForegroundColor Yellow
+} else {
+    $dayNum = if ($notes) { [int]($notes[-1].BaseName -replace 'day-','') + 1 } else { 1 }
+    if ($dayNum -gt 90) { Write-Host "All 90 days are done. Congratulations!" -ForegroundColor Green; Read-Host 'Press Enter'; exit }
+    $row  = $plan | Where-Object { [int]$_.Day -eq $dayNum }
+    $file = Join-Path $daily ('day-{0:D3}.md' -f $dayNum)
+    Save $file (Fill 'daily-note.md' $row)
+    if ($row.Topic -match 'review|Review' -or $dayNum % 7 -eq 0) {
+        $wk = Join-Path $repo ('WEEKLY-REVIEWS\week-{0:D2}.md' -f [int]$row.Week)
+        if (-not (Test-Path $wk)) { Save $wk (Fill 'weekly-review.md' $row) }
+    }
+}
+$row = $plan | Where-Object { [int]$_.Day -eq $dayNum }
+
+Write-Host ""
+Write-Host "  DAY $dayNum of 90  -  $($row.Topic)" -ForegroundColor Cyan
+Write-Host "  Track      : $($row.Track)"
+Write-Host "  Security+  : $($row.SecPlus)"
+Write-Host "  Practical  : $($row.Practical)"
+Write-Host ""
+
+if ($NoOpen) { return }
+& code $repo $file
+if (Test-Path $tracker) { Start-Process $tracker }
+if ($row.SecPlusLink) { Start-Process $row.SecPlusLink }
+Start-Sleep -Seconds 2
