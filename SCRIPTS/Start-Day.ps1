@@ -10,6 +10,14 @@ $tracker = Join-Path $env:OneDrive '90-Day Tracker.xlsx'
 $daily   = Join-Path $repo 'DAILY-LEARNING'
 $today   = Get-Date
 
+if (-not $NoOpen) {
+    # Record that you studied today, then auto-skip any earlier days you missed
+    $log = Join-Path $PSScriptRoot 'study-log.txt'
+    $stamp = $today.ToString('yyyy-MM-dd')
+    if (-not ((Test-Path $log) -and (Select-String -Path $log -SimpleMatch $stamp -Quiet))) { Add-Content $log $stamp }
+    & (Join-Path $PSScriptRoot 'Auto-Skip.ps1')
+}
+
 function Get-Links([string]$packed) {
     if (-not $packed) { return @() }
     foreach ($item in ($packed -split '\|\|')) { $p = $item -split '\|', 2; [pscustomobject]@{ Title = $p[0]; Url = $p[1] } }
